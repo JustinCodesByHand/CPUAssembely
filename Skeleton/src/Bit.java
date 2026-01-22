@@ -1,21 +1,38 @@
 public class Bit {
     public enum boolValues { FALSE, TRUE }
 
-    public Bit(boolean value) {
+    //instance var, holds bit boolean value
+    private boolean bitValue;
 
+    public Bit(boolean value) {
+        bitValue = value;
     }
 
     public boolean getValue() {
-        return false;
+        return bitValue;
     }
 
     public void assign(boolValues value) {
+        if (value == boolValues.TRUE){
+            this.bitValue = true;
+        }
+        else { this.bitValue = false; }
     }
 
     public void and(Bit b2, Bit result) {
+        Bit.and(this, b2, result);
     }
 
     public static void and(Bit b1, Bit b2, Bit result) {
+        if (b1.bitValue == true){
+
+            if (b2.bitValue == true){
+                result.assign(boolValues.TRUE);
+            } else {result.assign(boolValues.FALSE);}
+        }
+        if (b1.bitValue == false){
+            result.assign(boolValues.FALSE);
+        }
     }
 
     public void or(Bit b2, Bit result) {
@@ -37,6 +54,10 @@ public class Bit {
     }
 
     public String toString() {
-        return "";
+        if (bitValue == true){
+            return "1";
+        }
+        //if bitValue != true return 0/false
+        return "0";
     }
 }

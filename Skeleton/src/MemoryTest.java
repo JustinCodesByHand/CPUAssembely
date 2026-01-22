@@ -8,7 +8,7 @@ class MemoryTest {
     void addressAsInt() {
         var m = new Memory();
         for (int i = 0; i < 1000; i++) {
-            TestConverter.fromInt(i, m.address)
+            TestConverter.fromInt(i, m.address);
             assertEquals(i, m.addressAsInt());
         }
     }
