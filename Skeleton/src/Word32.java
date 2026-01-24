@@ -22,7 +22,7 @@ public class Word32 {
             if (bitValue == true){
                 result.arrayOfBits16[i].assign(Bit.boolValues.TRUE);
             }
-            else {
+            else if(bitValue == false){
                 result.arrayOfBits16[i].assign(Bit.boolValues.FALSE);
             }
         }
@@ -45,61 +45,109 @@ public class Word32 {
         // for i in array 32
         //bit value = get value
         //reasult.arrayof32[i].assign(bool value)
+        for (int i = 0; i < 32; i++){
+            boolean bitValue = this.arrayOfBits32[i].getValue();
+            if (bitValue == true) {
+                result.arrayOfBits32[i].assign(Bit.boolValues.TRUE);
+            }
+            else if(bitValue == false) {
+                result.arrayOfBits32[i].assign(Bit.boolValues.FALSE);
+            }
+        }
     }
 
     public boolean equals(Word32 other) {
-        return false;
-        // loop, getvalue, compare value
+        return equals(this, other);
+
     }
 
     public static boolean equals(Word32 a, Word32 b) {
-        return false;
+        for (int i = 0; i < 32; i++){
+            boolean aValue = a.arrayOfBits32[i].getValue();
+            boolean bValue = b.arrayOfBits32[i].getValue();
+            if (aValue != bValue){
+                return false;
+            }
+        }
+        return true;
     }
 
     public void getBitN(int n, Bit result) { // use bit.assign
         //assign value of bit to the reasult
         // if this.array[n = true]
         //assign reasult true
+        if (this.arrayOfBits32[n].getValue() == true){
+            result.assign(Bit.boolValues.TRUE);
+        }
+        else {
+            result.assign(Bit.boolValues.FALSE);
+        }
+
     }
 
     public void setBitN(int n, Bit source) { //  use bit.assign
         //if source.getvalue = true
         //assign value to this.array array at index n
         //
+        if (source.getValue() == true){
+            this.arrayOfBits32[n].assign(Bit.boolValues.TRUE);
+        }
+        else {
+            this.arrayOfBits32[n].assign(Bit.boolValues.FALSE);
+        }
     }
 
     public void and(Word32 other, Word32 result) {
+        and(this, other, result);
     }
 
     public static void and(Word32 a, Word32 b, Word32 result) {
+        for (int i = 0; i < 32; i++){
+            a.arrayOfBits32[i].
+                    and(b.arrayOfBits32[i], result.arrayOfBits32[i]);
+        }
     }
 
     public void or(Word32 other, Word32 result) {
+        or(this, other, result);
     }
 
     public static void or(Word32 a, Word32 b, Word32 result) {
+        for (int i = 0; i < 32; i++){
+            a.arrayOfBits32[i].
+                    or(b.arrayOfBits32[i], result.arrayOfBits32[i]);
+        }
     }
 
     public void xor(Word32 other, Word32 result) {
+        xor(this, other, result);
     }
 
     public static void xor(Word32 a, Word32 b, Word32 result) {
+        for (int i = 0; i < 32; i++){
+            a.arrayOfBits32[i].
+                    xor(b.arrayOfBits32[i], result.arrayOfBits32[i]);
+        }
     }
 
     public void not( Word32 result) {
+        not(this, result);
     }
 
     public static void not(Word32 a, Word32 result) {
+        for (int i = 0; i < 32; i++) {
+            a.arrayOfBits32[i].
+                    not(result.arrayOfBits32[i]);
+        }
     }
 
     public String toString() {
         StringBuilder sb = new StringBuilder();
-        /* -- match this format
-        for (Bit bit : bits) {
+
+        for (Bit bit : this.arrayOfBits32) {
             sb.append(bit.toString());
             sb.append(",");
         }
-         */
         return sb.toString();
     }
 }
