@@ -27,10 +27,10 @@ public class Word16 {
         for(int i = 0; i < arrayOfBits16.length; i++ ){
             boolean bitValue = arrayOfBits16[i].getValue();
             if(bitValue == true) {
-                result.arrayOfBits16[i].assign(Bit.boolValues.TRUE);
+                result.arrayOfBits16[i].assign(true);
             }
             else{
-                result.arrayOfBits16[i].assign(Bit.boolValues.FALSE);
+                result.arrayOfBits16[i].assign(false);
             }
         }
     }
@@ -38,20 +38,20 @@ public class Word16 {
     public void setBitN(int n, Bit source) {
         // sets the nth bit of this word to "source"
         if (source.getValue() == true){
-            this.arrayOfBits16[n].assign(Bit.boolValues.TRUE);
+            this.arrayOfBits16[n].assign(true);
         }
         else {
-            this.arrayOfBits16[n].assign(Bit.boolValues.FALSE);
+            this.arrayOfBits16[n].assign(false);
         }
     }
 
     public void getBitN(int n, Bit result) {
         // sets result to be the same value as the nth bit of this word
        if (this.arrayOfBits16[n].getValue() == true){
-           result.assign(Bit.boolValues.TRUE);
+           result.assign(true);
        }
        else {
-           result.assign(Bit.boolValues.FALSE);
+           result.assign(false);
        }
     }
 

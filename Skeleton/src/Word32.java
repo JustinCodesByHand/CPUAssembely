@@ -20,10 +20,10 @@ public class Word32 {
         for (int i = 0; i < 16; i++){
           boolean bitValue = this.arrayOfBits32[i].getValue();
             if (bitValue == true){
-                result.arrayOfBits16[i].assign(Bit.boolValues.TRUE);
+                result.arrayOfBits16[i].assign(true);
             }
             else if(bitValue == false){
-                result.arrayOfBits16[i].assign(Bit.boolValues.FALSE);
+                result.arrayOfBits16[i].assign(false);
             }
         }
     }
@@ -32,10 +32,10 @@ public class Word32 {
         for (int i = 16; i < 32; i++){
             boolean bitValue = this.arrayOfBits32[i].getValue();
             if (bitValue == true){
-                result.arrayOfBits16[i-16].assign(Bit.boolValues.TRUE);
+                result.arrayOfBits16[i-16].assign(true);
             } //used -16 for 16bit array index access, since starting at 16 gives array out of bound error
             else {
-                result.arrayOfBits16[i-16].assign(Bit.boolValues.FALSE);
+                result.arrayOfBits16[i-16].assign(false);
             }
         }
 
@@ -48,10 +48,10 @@ public class Word32 {
         for (int i = 0; i < 32; i++){
             boolean bitValue = this.arrayOfBits32[i].getValue();
             if (bitValue == true) {
-                result.arrayOfBits32[i].assign(Bit.boolValues.TRUE);
+                result.arrayOfBits32[i].assign(true);
             }
             else if(bitValue == false) {
-                result.arrayOfBits32[i].assign(Bit.boolValues.FALSE);
+                result.arrayOfBits32[i].assign(false);
             }
         }
     }
@@ -77,10 +77,10 @@ public class Word32 {
         // if this.array[n = true]
         //assign reasult true
         if (this.arrayOfBits32[n].getValue() == true){
-            result.assign(Bit.boolValues.TRUE);
+            result.assign(true);
         }
         else {
-            result.assign(Bit.boolValues.FALSE);
+            result.assign(false);
         }
 
     }
@@ -90,10 +90,10 @@ public class Word32 {
         //assign value to this.array array at index n
         //
         if (source.getValue() == true){
-            this.arrayOfBits32[n].assign(Bit.boolValues.TRUE);
+            this.arrayOfBits32[n].assign(true);
         }
         else {
-            this.arrayOfBits32[n].assign(Bit.boolValues.FALSE);
+            this.arrayOfBits32[n].assign(false);
         }
     }
 

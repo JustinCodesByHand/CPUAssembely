@@ -1,5 +1,5 @@
 public class Bit {
-    public enum boolValues { FALSE, TRUE }
+    //public enum boolValues { FALSE, TRUE }
 
     //instance var, holds bit boolean value
     private boolean bitValue;
@@ -12,8 +12,8 @@ public class Bit {
         return bitValue;
     }
 
-    public void assign(boolValues value) {
-        if (value == boolValues.TRUE){
+    public void assign(boolean value) {
+        if (value == true){
             this.bitValue = true;
         }
         else { this.bitValue = false; }
@@ -27,11 +27,11 @@ public class Bit {
         if (b1.getValue() == true){
 
             if (b2.getValue() == true){
-                result.assign(boolValues.TRUE);
-            } else {result.assign(boolValues.FALSE);}
+                result.assign(true);
+            } else {result.assign(false);}
         }
         if (b1.getValue() == false){
-            result.assign(boolValues.FALSE);
+            result.assign(false);
         }
     }
 
@@ -41,12 +41,12 @@ public class Bit {
 
     public static void or(Bit b1, Bit b2, Bit result) {
         if (b1.getValue() == true){
-            result.assign(boolValues.TRUE);
+            result.assign(true);
         } else if (b2.getValue() == true) {
-            result.assign(boolValues.TRUE);
+            result.assign(true);
         }
         else {
-            result.assign(boolValues.FALSE);
+            result.assign(false);
         }
 
     }
@@ -57,18 +57,18 @@ public class Bit {
 
     public static void xor(Bit b1, Bit b2, Bit result) {
 
-        result.assign(boolValues.FALSE);
+        result.assign(false);
 
         // b1=true and b2=false
         if (b1.getValue() == true){
             if (b2.getValue() == false){
-                result.assign(boolValues.TRUE);
+                result.assign(true);
             }
         }
         //b1=false and b2=true
         if (b1.getValue() == false){
             if (b2.getValue() == true){
-                result.assign(boolValues.TRUE);
+                result.assign(true);
             }
         }
 
@@ -77,10 +77,10 @@ public class Bit {
 
     public static void not(Bit b2, Bit result) {
         if (b2.getValue() == true){
-            result.assign(boolValues.FALSE);
+            result.assign(false);
         }
         if (b2.getValue() == false){
-            result.assign(boolValues.TRUE);
+            result.assign(true);
         }
     }
 
