@@ -136,8 +136,7 @@ public class Word32 {
 
     public static void not(Word32 a, Word32 result) {
         for (int i = 0; i < 32; i++) {
-            a.arrayOfBits32[i].
-                    not(result.arrayOfBits32[i]);
+            a.arrayOfBits32[i].not(result.arrayOfBits32[i]);
         }
     }
 

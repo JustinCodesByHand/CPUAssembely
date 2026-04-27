@@ -11,7 +11,7 @@ public class ProcessorTest {
         } ;
     var p = runProgram(program);
     assertEquals("r0:0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,"
-            ,p.output.getFirst());
+            ,p.output.get(0));
     }
 
     @Test
@@ -64,6 +64,16 @@ public class ProcessorTest {
         var p = runProgram(program);
         assertEquals( "r2:0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0," ,p.output.get(2));
         assertEquals( "r2:0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,1,0,1,1,1," ,p.output.get(34));
+    }
+
+    @Test
+    public void testClockCyclesOnHaltOnlyProgram() {
+        String[] program = {
+            "halt"
+        };
+
+        var p = runProgram(program);
+        assertEquals(370, p.getCurrentClockCycle());
     }
 
     private static Processor runProgram(String[] program) {

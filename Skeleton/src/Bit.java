@@ -79,7 +79,18 @@ public class Bit {
         if (b2.getValue() == true){
             result.assign(false);
         }
+        /* this was a bug bc I was checking the same value
+        twice that I had just assigned.
+        first I made it false, then I checked if it was false again
+        this made the block below always execute making the value true
+        But it somehow passed all test cases!!!
+        FIX: use else instead
+        NOTE: never use dual if blocks, if else is available
         if (b2.getValue() == false){
+            result.assign(true);
+        }
+         */
+       else{
             result.assign(true);
         }
     }
