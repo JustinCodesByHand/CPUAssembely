@@ -1,9 +1,11 @@
 public class L2Cache {
+    // L2 has 4 lines, each line stores 8 contiguous words
     private static final int LINE_SIZE = 8;
     private static final int LINE_COUNT = 4;
 
     private final Memory memory;
     private final CacheLine[] lines = new CacheLine[LINE_COUNT];
+    // Simple round-robin replacement pointer across 4 lines
     private int nextReplacementIndex;
 
     public L2Cache(Memory memory) {
@@ -13,18 +15,20 @@ public class L2Cache {
         }
     }
 
-    // Returns 20 on hit, 360 on miss and fills destination line either way.
+    // Returns 20 on hit, 360 on miss and fills destination line either way
     public int readLineForInstruction(int baseAddress, Word32[] destinationLine) {
         if (destinationLine.length < LINE_SIZE) {
             throw new IllegalArgumentException("destinationLine must hold at least 8 words");
         }
 
+        // Hit: this aligned instruction block already exists in L2
         CacheLine hitLine = findLineForAddress(baseAddress);
         if (hitLine != null) {
             copyLine(hitLine.words, destinationLine);
             return 20;
         }
 
+        // Miss: replace one line, fill from memory, then return that line
         CacheLine lineToReplace = lines[nextReplacementIndex];
         nextReplacementIndex = (nextReplacementIndex + 1) % LINE_COUNT;
         int alignedBaseAddress = alignAddressToLine(baseAddress);
@@ -33,8 +37,9 @@ public class L2Cache {
         return 360;
     }
 
-    // Returns 20 on hit, 360 on miss.
+    // Returns 20 on hit, 360 on miss
     public int readWordForData(int address, Word32 destination) {
+        // Hit: word is in an existing cached line
         CacheLine hitLine = findLineForAddress(address);
         if (hitLine != null) {
             int offset = address - hitLine.baseAddress;
@@ -42,6 +47,7 @@ public class L2Cache {
             return 20;
         }
 
+        // Miss: pull the full 8-word block into L2, then read target word
         CacheLine lineToReplace = lines[nextReplacementIndex];
         nextReplacementIndex = (nextReplacementIndex + 1) % LINE_COUNT;
         int alignedBaseAddress = alignAddressToLine(address);
@@ -52,18 +58,20 @@ public class L2Cache {
         return 360;
     }
 
-    // Write-through policy: always updates DRAM, cache updated when line is present/allocated.
-    // Returns 20 on hit, 360 on miss.
+    // Write-through policy: always updates DRAM, cache updated when line is present/allocated
+    // Returns 20 on hit, 360 on miss
     public int writeWordForData(int address, Word32 source) {
         int cycles;
         CacheLine line = findLineForAddress(address);
         if (line == null) {
+            // Miss: allocate/fill line first, then write cached copy and DRAM copy
             line = lines[nextReplacementIndex];
             nextReplacementIndex = (nextReplacementIndex + 1) % LINE_COUNT;
             int alignedBaseAddress = alignAddressToLine(address);
             fillLineFromMemory(alignedBaseAddress, line);
             cycles = 360;
         } else {
+            // Hit: update line in place and still write through to DRAM
             cycles = 20;
         }
 
@@ -77,6 +85,7 @@ public class L2Cache {
     }
 
     private CacheLine findLineForAddress(int address) {
+        // Any line containing this address range is treated as a hit
         for (CacheLine line : lines) {
             if (line.valid
                 && address >= line.baseAddress
@@ -88,12 +97,15 @@ public class L2Cache {
     }
 
     private int alignAddressToLine(int address) {
+        // Round down to the start of the 8-word cache block
         return address - (address % LINE_SIZE);
     }
 
+    // Loads one aligned 8-word block from main memory into the target cache line
     private void fillLineFromMemory(int baseAddress, CacheLine targetLine) {
         targetLine.baseAddress = baseAddress;
         targetLine.valid = true;
+        // Memory transfer is block-based: fetch 8 contiguous words
         for (int i = 0; i < LINE_SIZE; i++) {
             writeIntToWord32(baseAddress + i, memory.address);
             memory.read();
@@ -101,12 +113,14 @@ public class L2Cache {
         }
     }
 
+    // Copies a full cache line word-by-word from source buffer to destination buffer
     private void copyLine(Word32[] source, Word32[] destination) {
         for (int i = 0; i < LINE_SIZE; i++) {
             source[i].copy(destination[i]);
         }
     }
 
+    // Reused Helper Function
     private void writeIntToWord32(int value, Word32 target) {
         for (int wordBitIndex = 31; wordBitIndex >= 0; wordBitIndex--) {
             int intBitIndex = 31 - wordBitIndex;
@@ -117,7 +131,9 @@ public class L2Cache {
 
     private static class CacheLine {
         private final Word32[] words = new Word32[LINE_SIZE];
+        // Base address of this line's block
         private int baseAddress;
+        // false means line is empty/invalid and cannot hit
         private boolean valid;
 
         private CacheLine() {
